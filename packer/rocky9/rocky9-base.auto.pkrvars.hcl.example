@@ -1,0 +1,149 @@
+build_name       = "rocky9-hyperv-base"
+vm_name          = "rocky9-base"
+output_directory = "output-rocky9-base"
+# Hyper-V virtual switch used by the build VM. It must provide network access.
+switch_name      = "External Switch"
+
+vm_generation      = 2
+enable_secure_boot = false
+# For Linux on Generation 2, this is the expected Hyper-V template when secure
+# boot is enabled.
+secure_boot_template       = "MicrosoftUEFICertificateAuthority"
+use_legacy_network_adapter = false
+
+# Keep checksum prefixed, for example:
+# iso_checksum = "sha256:0123456789abcdef..."
+iso_url      = "https://download.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9-latest-x86_64-minimal.iso"
+iso_checksum = "sha256:replace-me"
+
+install_mode   = "text"
+install_source = "cdrom"
+language       = "en_US.UTF-8"
+management_network = {
+  device_name   = "OAM"
+  ip_address    = "10.10.4.92"
+  netmask       = "255.255.255.0"
+  nameservers   = ["10.1.1.7"]
+  hostname      = "OS_BASE_TEMP"
+  vlan_id       = 4
+  activate      = true
+  onboot        = true
+  nodefroute    = true
+  parent_device = "link"
+}
+management_routes = [
+  {
+    destination = "192.168.10.0/24"
+    gateway     = "10.10.4.1"
+  },
+  {
+    destination = "10.1.1.7/32"
+    gateway     = "10.10.4.1"
+  },
+]
+firewall_enabled   = true
+firewall_services  = ["ssh"]
+selinux_mode       = "enforcing"
+enabled_services   = ["sshd"]
+root_account_locked = true
+
+disk_size_mb       = 51200
+disk_block_size_mb = 1
+enable_dynamic_memory = false
+boot_wait             = "5s"
+boot_key_interval     = "10ms"
+ssh_timeout           = "45m"
+shutdown_command      = "sudo systemctl poweroff"
+shutdown_timeout      = "15m"
+kickstart_template_path = "./http/ks.cfg.pkrtpl"
+finalize_script_path    = "./scripts/finalize.sh"
+
+storage_device      = "sda"
+bootloader_location = "boot"
+boot_efi_fstype     = "efi"
+boot_efi_size_mb    = 512
+boot_fstype         = "ext4"
+boot_size_mb        = 1024
+lvm_volumes = [
+  {
+    pv_name    = "swap"
+    vg_name    = "vg_swap"
+    lv_name    = "lv_swap"
+    mountpoint = "swap"
+    fstype     = "swap"
+    size_mb    = 2048
+  },
+  {
+    pv_name    = "root"
+    vg_name    = "vg_root"
+    lv_name    = "lv_root"
+    mountpoint = "/"
+    fstype     = "xfs"
+    size_mb    = 11264
+  },
+  {
+    pv_name    = "var"
+    vg_name    = "vg_var"
+    lv_name    = "lv_var"
+    mountpoint = "/var"
+    fstype     = "xfs"
+    size_mb    = 10240
+  },
+  {
+    pv_name    = "log"
+    vg_name    = "vg_log"
+    lv_name    = "lv_log"
+    mountpoint = "/var/log"
+    fstype     = "xfs"
+    size_mb    = 5120
+  },
+  {
+    pv_name    = "audit"
+    vg_name    = "vg_audit"
+    lv_name    = "lv_audit"
+    mountpoint = "/var/log/audit"
+    fstype     = "xfs"
+    size_mb    = 4096
+  },
+  {
+    pv_name    = "tmp"
+    vg_name    = "vg_tmp"
+    lv_name    = "lv_tmp"
+    mountpoint = "/tmp"
+    fstype     = "xfs"
+    size_mb    = 3072
+  },
+  {
+    pv_name    = "opt"
+    vg_name    = "vg_opt"
+    lv_name    = "lv_opt"
+    mountpoint = "/opt"
+    fstype     = "xfs"
+    size_mb    = 8192
+  },
+  {
+    pv_name    = "home"
+    vg_name    = "vg_home"
+    lv_name    = "lv_home"
+    mountpoint = "/home"
+    fstype     = "xfs"
+    size_mb    = 5632
+  },
+]
+packages = [
+  "@core",
+  "lvm2",
+  "openssh-server",
+  "python3",
+  "sudo",
+]
+
+keyboard_layout               = "br-abnt2"
+timezone                      = "America/Cuiaba"
+bootstrap_user                 = "svc_packer"
+bootstrap_ssh_public_key_file  = "/absolute/path/to/id_ed25519.pub"
+bootstrap_ssh_private_key_file = "/absolute/path/to/id_ed25519"
+bootstrap_sudo_nopasswd        = true
+
+cpus      = 2
+memory_mb = 4096

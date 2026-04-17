@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Packer local artifacts
+packer/rocky9/output-*/
+packer/rocky9/packer_cache/
+packer/rocky9/*.auto.pkrvars.hcl
+
+# Editor / local temp files
+*.swp
+*.tmp

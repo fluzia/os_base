@@ -1,0 +1,57 @@
+#version=RHEL9
+${install_mode}
+${install_source}
+lang ${language}
+keyboard --xlayouts='${keyboard_layout}'
+timezone ${timezone} --utc
+# Management networking is configured statically for install time and first boot.
+${network_directive}
+${rootpw_directive}
+${firewall_directive}
+selinux --${selinux_mode}
+${services_directive}
+bootloader --location=${bootloader_location}
+zerombr
+clearpart --all --initlabel --drives=${storage_device}
+ignoredisk --only-use=${storage_device}
+reboot
+
+part /boot/efi --fstype=${boot_efi_fstype} --size=${boot_efi_size_mb} --ondisk=${storage_device}
+part /boot --fstype=${boot_fstype} --size=${boot_size_mb} --ondisk=${storage_device}
+${lvm_partitions}
+
+${volume_groups}
+
+${logical_volumes}
+
+# Minimal package set required for bootstrap access and first-touch automation.
+%packages
+${package_lines}
+%end
+
+%post --erroronfail --log=/root/ks-post.log
+set -euxo pipefail
+
+# Bootstrap account required so Packer can connect over SSH after install.
+useradd --create-home --shell /bin/bash ${bootstrap_user}
+install -d -o ${bootstrap_user} -g ${bootstrap_user} -m 0700 /home/${bootstrap_user}/.ssh
+cat > /home/${bootstrap_user}/.ssh/authorized_keys <<'EOF'
+${bootstrap_ssh_public_key}
+EOF
+chown ${bootstrap_user}:${bootstrap_user} /home/${bootstrap_user}/.ssh/authorized_keys
+chmod 0600 /home/${bootstrap_user}/.ssh/authorized_keys
+
+%{ if bootstrap_sudo_nopasswd ~}
+cat > /etc/sudoers.d/90-${bootstrap_user} <<'EOF'
+${bootstrap_user} ALL=(ALL) NOPASSWD:ALL
+EOF
+chmod 0440 /etc/sudoers.d/90-${bootstrap_user}
+%{ endif ~}
+
+%{ if management_routes_post != "" ~}
+${management_routes_post}
+nmcli connection up ${management_device_name} || true
+%{ endif ~}
+
+restorecon -Rv /home/${bootstrap_user} /etc/sudoers.d || true
+%end
