@@ -1,6 +1,8 @@
-# os_base / rocky / hyper_v
+# os_base
 
-Base image build for Rocky Linux on Hyper-V.
+Base image build repository. The current implementation is:
+
+- `os_base/rocky/hyper_v`
 
 This scaffold keeps Packer focused on image construction and is split by responsibility:
 
@@ -19,18 +21,18 @@ still executes locally on the Windows host that owns Hyper-V.
 
 ## Layout
 
-- `host/winrm/Configure-WinRM.ps1`: prepares WinRM on the Hyper-V host
-- `host/Invoke-PackerBuild.ps1`: runs the Rocky build locally on the Hyper-V host
-- `host/Invoke-RemotePackerBuild.ps1`: triggers the build remotely over WinRM HTTP
-- `rocky9/00-required.pkr.hcl`: Packer runtime and plugin requirements
-- `rocky9/10-vm.pkr.hcl`: Hyper-V build VM definition
-- `rocky9/20-install.pkr.hcl`: installer rendering and boot flow
-- `rocky9/30-build.pkr.hcl`: build execution and finalization
-- `rocky9/base.pkr.hcl`: entry-point marker that documents the split
-- `rocky9/variables.pkr.hcl`: typed inputs
-- `rocky9/rocky9-base.auto.pkrvars.hcl.example`: sample variables file
-- `rocky9/http/ks.cfg.pkrtpl`: Rocky kickstart template
-- `rocky9/scripts/finalize.sh`: final template cleanup
+- `os_base/rocky/hyper_v/host/winrm/Configure-WinRM.ps1`: prepares WinRM on the Hyper-V host
+- `os_base/rocky/hyper_v/host/Invoke-PackerBuild.ps1`: runs the Rocky build locally on the Hyper-V host
+- `os_base/rocky/hyper_v/host/Invoke-RemotePackerBuild.ps1`: triggers the build remotely over WinRM HTTP
+- `os_base/rocky/hyper_v/rocky9/00-required.pkr.hcl`: Packer runtime and plugin requirements
+- `os_base/rocky/hyper_v/rocky9/10-vm.pkr.hcl`: Hyper-V build VM definition
+- `os_base/rocky/hyper_v/rocky9/20-install.pkr.hcl`: installer rendering and boot flow
+- `os_base/rocky/hyper_v/rocky9/30-build.pkr.hcl`: build execution and finalization
+- `os_base/rocky/hyper_v/rocky9/base.pkr.hcl`: entry-point marker that documents the split
+- `os_base/rocky/hyper_v/rocky9/variables.pkr.hcl`: typed inputs
+- `os_base/rocky/hyper_v/rocky9/rocky9-base.auto.pkrvars.hcl.example`: sample variables file
+- `os_base/rocky/hyper_v/rocky9/http/ks.cfg.pkrtpl`: Rocky kickstart template
+- `os_base/rocky/hyper_v/rocky9/scripts/finalize.sh`: final template cleanup
 
 ## Network
 
@@ -82,7 +84,7 @@ Prefer `HTTPS` unless you have a short-lived lab environment.
 
 ## Usage
 
-1. Copy `rocky9/rocky9-base.auto.pkrvars.hcl.example` to `rocky9/rocky9-base.auto.pkrvars.hcl`.
+1. Copy `os_base/rocky/hyper_v/rocky9/rocky9-base.auto.pkrvars.hcl.example` to `os_base/rocky/hyper_v/rocky9/rocky9-base.auto.pkrvars.hcl`.
 2. Set the Hyper-V switch, Rocky ISO URL/checksum, and your bootstrap SSH key paths.
 3. Adjust locale defaults if needed. The scaffold currently defaults to `America/Cuiaba` and `br-abnt2`.
 4. On the Hyper-V host, from `os_base/rocky/hyper_v/rocky9`, run:
