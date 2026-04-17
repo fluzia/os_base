@@ -1,4 +1,4 @@
-# Packer
+# os_base / rocky / hyper_v
 
 Base image build for Rocky Linux on Hyper-V.
 
@@ -58,12 +58,12 @@ still executes locally on the Windows host that owns Hyper-V.
 
 ## WinRM Preparation
 
-Use [Configure-WinRM.ps1](/Users/fluzia/Personal/packer/host/winrm/Configure-WinRM.ps1) on the Hyper-V host.
+Use [Configure-WinRM.ps1](/Users/fluzia/Personal/os_base/rocky/hyper_v/host/winrm/Configure-WinRM.ps1) on the Hyper-V host.
 
 Example for HTTPS:
 
 ```powershell
-.\packer\host\winrm\Configure-WinRM.ps1 `
+.\os_base\rocky\hyper_v\host\winrm\Configure-WinRM.ps1 `
   -Transport HTTPS `
   -CertificateThumbprint '<thumbprint>'
 ```
@@ -71,7 +71,7 @@ Example for HTTPS:
 Example for HTTP in a lab:
 
 ```powershell
-.\packer\host\winrm\Configure-WinRM.ps1 `
+.\os_base\rocky\hyper_v\host\winrm\Configure-WinRM.ps1 `
   -Transport HTTP `
   -EnableBasicAuth `
   -AllowUnencrypted
@@ -85,7 +85,7 @@ Prefer `HTTPS` unless you have a short-lived lab environment.
 1. Copy `rocky9/rocky9-base.auto.pkrvars.hcl.example` to `rocky9/rocky9-base.auto.pkrvars.hcl`.
 2. Set the Hyper-V switch, Rocky ISO URL/checksum, and your bootstrap SSH key paths.
 3. Adjust locale defaults if needed. The scaffold currently defaults to `America/Cuiaba` and `br-abnt2`.
-4. On the Hyper-V host, from `packer/rocky9`, run:
+4. On the Hyper-V host, from `os_base/rocky/hyper_v/rocky9`, run:
 
 ```bash
 packer init .
@@ -97,8 +97,8 @@ packer build .
 Or run the wrapper on the Hyper-V host:
 
 ```powershell
-.\packer\host\Invoke-PackerBuild.ps1 `
-  -ProjectRoot 'C:\Build\os-base' `
+.\os_base\rocky\hyper_v\host\Invoke-PackerBuild.ps1 `
+  -ProjectRoot 'C:\Build\os_base' `
   -RunInit `
   -RunFmt `
   -RunValidate
@@ -107,11 +107,11 @@ Or run the wrapper on the Hyper-V host:
 And trigger it remotely from an external machine with `WinRM`, for example:
 
 ```powershell
-.\packer\host\Invoke-RemotePackerBuild.ps1 `
+.\os_base\rocky\hyper_v\host\Invoke-RemotePackerBuild.ps1 `
   -HyperVHost '10.10.4.84' `
   -Username 'Administrator' `
   -Password 'SET_ME' `
-  -ProjectRoot 'C:\Build\os-base' `
+  -ProjectRoot 'C:\Build\os_base' `
   -RunInit `
   -RunFmt `
   -RunValidate

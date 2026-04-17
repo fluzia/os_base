@@ -6,7 +6,7 @@ param(
 
     [string]$Password = '',
 
-    [string]$ProjectRoot = 'C:\Build\os-base',
+    [string]$ProjectRoot = 'C:\Build\os_base',
 
     [switch]$RunInit,
 
@@ -34,7 +34,7 @@ try {
             [bool]$RemoteRunValidate
         )
 
-        & 'C:\Build\os-base\packer\host\Invoke-PackerBuild.ps1' `
+        & (Join-Path $RemoteProjectRoot 'os_base\rocky\hyper_v\host\Invoke-PackerBuild.ps1') `
             -ProjectRoot $RemoteProjectRoot `
             -RunInit:$RemoteRunInit `
             -RunFmt:$RemoteRunFmt `

@@ -2,9 +2,9 @@
 .DS_Store
 
 # Packer local artifacts
-packer/rocky9/output-*/
-packer/rocky9/packer_cache/
-packer/rocky9/*.auto.pkrvars.hcl
+os_base/rocky/hyper_v/rocky9/output-*/
+os_base/rocky/hyper_v/rocky9/packer_cache/
+os_base/rocky/hyper_v/rocky9/*.auto.pkrvars.hcl
 
 # Editor / local temp files
 *.swp

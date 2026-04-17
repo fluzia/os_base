@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$ProjectRoot,
 
-    [string]$TemplateDirectory = 'packer\rocky9',
+    [string]$TemplateDirectory = 'os_base\rocky\hyper_v\rocky9',
 
     [string]$VarsFile = 'rocky9-base.auto.pkrvars.hcl',
 
