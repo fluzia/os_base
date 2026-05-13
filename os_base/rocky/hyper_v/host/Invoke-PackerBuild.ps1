@@ -1,7 +1,6 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory = $true)]
-    [string]$ProjectRoot,
+    [string]$ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path,
 
     [string]$TemplateDirectory = 'os_base\rocky\hyper_v\rocky9',
 
@@ -17,7 +16,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 if (-not (Get-Command packer -ErrorAction SilentlyContinue)) {
-    throw 'packer is not installed or not present in PATH on the Hyper-V host.'
+    throw 'packer is not installed or not present in PATH.'
 }
 
 $templatePath = Join-Path $ProjectRoot $TemplateDirectory
